@@ -1,0 +1,2229 @@
+{
+    "updatedAt": "2025-11-09T19:11:30.031Z",
+    "createdAt": "2025-11-08T13:19:54.910Z",
+    "id": "V6rkFIwT9VxEufl1",
+    "name": "Bot Curso",
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "eb521dce-b86b-4e11-af2c-60e0b091af9b",
+                            "name": "numCliente",
+                            "value": "={{ $json.body.data.key.remoteJid }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "079dad92-edb9-4575-b23d-7025bf61c887",
+                            "name": "numEmpresa",
+                            "value": "={{ $json.body.sender }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "8b023b1c-bdc0-4a64-b0cb-455bc14b9409",
+                            "name": "nomeCliente",
+                            "value": "={{ $json.body.data.pushName }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "323e0565-d336-41a1-b8dd-bf6fea8bd61c",
+                            "name": "Instance",
+                            "value": "={{ $json.body.data.instanceId }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "b989e0e4-e079-493f-806f-4b3461fa442f",
+                            "name": "msg",
+                            "value": "={{ $json.body.data.message.conversation }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "8afca93b-4649-4ede-ab07-b8bb1b775e2d",
+                            "name": "msgType",
+                            "value": "={{ $json.body.data.messageType }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "47d74e86-8bc3-4708-9b34-c3ec94fe8a63",
+                            "name": "msgId",
+                            "value": "={{ $json.body.data.key.id }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "6a2aa5c7-3067-444d-bf95-a8d2e9861f2e",
+                            "name": "base64",
+                            "value": "={{ $json.body.data.message.base64 }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "76f1cdbe-f8cc-4f24-a689-9bb539a81b53",
+                            "name": "InstanceIDtelcliente",
+                            "value": "={{ $json.body.data.instanceId }}{{ $json.body.data.key.remoteJid }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -6128,
+                1856
+            ],
+            "id": "38a5c5ba-f17c-47b2-9f2a-993c6405abc0",
+            "name": "Campos Iniciais"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "98eef038-2bc9-444a-90b2-b4963edd4361",
+                            "leftValue": "={{ $('Webhook').item.json.body.data.key.fromMe }}",
+                            "rightValue": "",
+                            "operator": {
+                                "type": "boolean",
+                                "operation": "true",
+                                "singleValue": true
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -5904,
+                1856
+            ],
+            "id": "ae66a246-d605-49ff-b862-ce3ddb113e00",
+            "name": "A empresa assumiu o atendimento?"
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "tableId": "Clientes",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "keyValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "keyName": "IDEmpresa",
+                            "keyValue": "={{ $json.id }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5456,
+                1952
+            ],
+            "id": "03987d3b-42b1-4c6b-b28e-ecbd03395880",
+            "name": "Get Cliente",
+            "alwaysOutputData": true,
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "2bb2fc6f-8b5d-441e-954c-de2907043a0a",
+                            "leftValue": "={{ $json.TelefoneWhatsapp }}",
+                            "rightValue": "",
+                            "operator": {
+                                "type": "string",
+                                "operation": "notEmpty",
+                                "singleValue": true
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -5232,
+                1952
+            ],
+            "id": "4ea0045f-075d-4a86-b8ac-0d9856cbc81c",
+            "name": "Verificar se o cliente está cadastrado"
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "tableId": "Empresa",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "keyValue": "={{ $json.numEmpresa }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5216,
+                1456
+            ],
+            "id": "06ab88a3-ba10-4e38-a35a-b1c31b2eb153",
+            "name": "Get Empresa1",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "update",
+                "tableId": "Clientes",
+                "matchType": "allFilters",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "IDEmpresa",
+                            "condition": "eq",
+                            "keyValue": "={{ $json.id }}"
+                        },
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        }
+                    ]
+                },
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "botativo",
+                            "fieldValue": "false"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -4992,
+                1456
+            ],
+            "id": "790f2c30-809f-4d0a-aabe-0ff414d61d93",
+            "name": "Update botativo",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "tableId": "Empresa",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "keyValue": "={{ $json.numEmpresa }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5680,
+                1952
+            ],
+            "id": "33105ec1-e7bc-4203-83a2-628098645def",
+            "name": "Get Empresa2",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "tableId": "Clientes",
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "TelefoneWhatsapp",
+                            "fieldValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "fieldId": "IDEmpresa",
+                            "fieldValue": "={{ $('Get Empresa2').item.json.id }}"
+                        },
+                        {
+                            "fieldId": "botativo",
+                            "fieldValue": "true"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5008,
+                2096
+            ],
+            "id": "ed81d775-82dc-4181-b690-dd963a1dc011",
+            "name": "Cadastrar Cliente",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "61b13b0f-e64f-41f5-82c7-7205ee497e01",
+                            "leftValue": "={{ $json.botativo }}",
+                            "rightValue": "false",
+                            "operator": {
+                                "type": "string",
+                                "operation": "equals",
+                                "name": "filter.operator.equals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -5008,
+                1936
+            ],
+            "id": "aa4a69eb-669c-41c6-85a7-50b48a2f5195",
+            "name": "Bot inativo?"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "typeVersion": 1,
+            "position": [
+                -4768,
+                1712
+            ],
+            "id": "5be3d494-f2c3-4812-9482-38fbe09c0943",
+            "name": "No Operation, do nothing"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "cc60b110-90bf-4519-bd63-4fc52748705d",
+                            "leftValue": "={{ $('Campos Iniciais').item.json.msgType }}",
+                            "rightValue": "audioMessage",
+                            "operator": {
+                                "type": "string",
+                                "operation": "equals",
+                                "name": "filter.operator.equals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -4784,
+                1952
+            ],
+            "id": "750f7c53-d410-48f8-b4b8-911397b142ec",
+            "name": "A mensagem é do tipo áudio?"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "aa540cab-464a-4eca-abd0-586f2da1b795",
+                            "name": "base64",
+                            "value": "={{ $('Campos Iniciais').item.json.base64 }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -4208,
+                1824
+            ],
+            "id": "5fdf2f4b-e320-4d8a-b2c3-91fa2c796354",
+            "name": "Obter o base64"
+        },
+        {
+            "parameters": {
+                "operation": "toBinary",
+                "sourceProperty": "base64",
+                "options": {
+                    "fileName": "audio.mp3",
+                    "mimeType": "audio/mpeg"
+                }
+            },
+            "type": "n8n-nodes-base.convertToFile",
+            "typeVersion": 1.1,
+            "position": [
+                -3984,
+                1824
+            ],
+            "id": "4a5eb042-e691-4541-a418-2fe451e64a44",
+            "name": "Converter base64 para arquivo"
+        },
+        {
+            "parameters": {
+                "resource": "audio",
+                "operation": "transcribe",
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.openAi",
+            "typeVersion": 1.8,
+            "position": [
+                -3760,
+                1824
+            ],
+            "id": "6b70cbeb-62b5-48d3-8b2e-3066c4038bcf",
+            "name": "Transcrever o áudio",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "28fd3f33-9504-4e87-815b-8d2d9516cb85",
+                            "name": "msg",
+                            "value": "={{ $('Campos Iniciais').item.json.msg }}{{ $json.text }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -3536,
+                1968
+            ],
+            "id": "7c5f7dcb-1118-4be0-bce1-0dc9330ec0dd",
+            "name": "Retornar transcrição ou texto"
+        },
+        {
+            "parameters": {
+                "operation": "push",
+                "list": "={{ $('Campos Iniciais').item.json.InstanceIDtelcliente }}",
+                "messageData": "={{ $json.msg }}",
+                "tail": true
+            },
+            "type": "n8n-nodes-base.redis",
+            "typeVersion": 1,
+            "position": [
+                -3296,
+                1968
+            ],
+            "id": "60f29a29-b0c2-4e8a-9b15-d75efa7e718b",
+            "name": "Adicionar dados a lista",
+            "credentials": {
+                "redis": {
+                    "id": "f8bNXl9IgICez6Bz",
+                    "name": "Redis account"
+                }
+            }
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                -3088,
+                1968
+            ],
+            "id": "1a397afd-69e7-4493-9013-b9d045148f9a",
+            "name": "Aguardar 5s",
+            "webhookId": "4d9ed0ec-95a1-451e-90d8-79b58c6b5a0d"
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "key": "={{ $('Campos Iniciais').item.json.InstanceIDtelcliente }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.redis",
+            "typeVersion": 1,
+            "position": [
+                -2864,
+                1968
+            ],
+            "id": "40744483-72de-4054-9a63-df485bdecf7e",
+            "name": "Obter a lista",
+            "credentials": {
+                "redis": {
+                    "id": "f8bNXl9IgICez6Bz",
+                    "name": "Redis account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "452686fb-2229-4a49-85d1-23eb7ece2d3f",
+                            "leftValue": "={{ $json.propertyName.last() }}",
+                            "rightValue": "={{ $('Retornar transcrição ou texto').item.json.msg }}",
+                            "operator": {
+                                "type": "string",
+                                "operation": "notEquals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -2640,
+                1968
+            ],
+            "id": "490977e7-4ca5-4151-92c6-00f77321f264",
+            "name": "O último item da lista é o mesmo do Edit Fields?"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "typeVersion": 1,
+            "position": [
+                -2416,
+                1808
+            ],
+            "id": "42d66353-c2a4-4bf0-a494-b284726642ef",
+            "name": "Fazer nada"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "typeVersion": 1,
+            "position": [
+                -4768,
+                1456
+            ],
+            "id": "8acdaba0-a5c0-40d4-85e0-66f6ef5abb2a",
+            "name": "Fazer nada1"
+        },
+        {
+            "parameters": {
+                "operation": "delete",
+                "key": "={{ $('Campos Iniciais').item.json.InstanceIDtelcliente }}"
+            },
+            "type": "n8n-nodes-base.redis",
+            "typeVersion": 1,
+            "position": [
+                -2416,
+                1984
+            ],
+            "id": "3a709933-54a5-42f1-8955-a4edaba4bd03",
+            "name": "Apagar lista",
+            "credentials": {
+                "redis": {
+                    "id": "f8bNXl9IgICez6Bz",
+                    "name": "Redis account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "65766ad8-b56b-4fd9-a3fb-e58f3a96baae",
+                            "name": "mensagem",
+                            "value": "={{ $json[\"propertyName\"].join(\", \") }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "e4bb2427-1714-4969-9a97-0639d7e1f26d",
+                            "name": "ConversationID",
+                            "value": "={{ $('Get Cliente').item.json.ConversationID }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -2192,
+                1984
+            ],
+            "id": "6d5994a6-3467-40d1-b56b-008154d9f58f",
+            "name": "Concatenar conversa"
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.dify.ai/v1/chat-messages",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "=Bearer {{ $('Get Empresa2').item.json.apidifybot }}"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "=json",
+                "bodyParameters": {
+                    "parameters": [
+                        {}
+                    ]
+                },
+                "jsonBody": "={\n  \"inputs\": {},\n  \"query\": \"{{ $json.mensagem }}\",\n  \"response_mode\": \"blocking\",\n  \"conversation_id\": \"{{ $('Get Cliente').item.json.ConversationID }}\",\n  \"user\": \"{{ $('Get Cliente').item.json.TelefoneWhatsapp }}\",\n  \"files\": [\n    {\n      \"type\": \"image\",\n      \"transfer_method\": \"remote_url\",\n      \"url\": \"https://cloud.dify.ai/logo/logo-site.png\"\n    }\n  ]\n}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                -448,
+                176
+            ],
+            "id": "62f61408-9ab8-4c20-862f-d479c05d6e2a",
+            "name": "Enviando a requisição ao dify",
+            "disabled": true
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "0e823689-5712-45aa-92f3-1b6ccf62af6f",
+                            "leftValue": "={{ $('Get Cliente').item.json.ConversationID }}",
+                            "rightValue": "",
+                            "operator": {
+                                "type": "string",
+                                "operation": "empty",
+                                "singleValue": true
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -224,
+                176
+            ],
+            "id": "85a4b578-df07-45b2-8fec-809b725c3f30",
+            "name": "Cliente já tem conversa iniciada?",
+            "disabled": true
+        },
+        {
+            "parameters": {
+                "operation": "update",
+                "tableId": "Clientes",
+                "matchType": "allFilters",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "keyName": "IDEmpresa",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Get Empresa2').item.json.id }}"
+                        }
+                    ]
+                },
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "ConversationID",
+                            "fieldValue": "={{ $('Enviando a requisição ao dify').item.json.conversation_id }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                0,
+                0
+            ],
+            "id": "79e07076-d039-43b4-9565-731b71d3e554",
+            "name": "Incluir ConversationID no cliente",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            },
+            "disabled": true
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "answer",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                -384,
+                1984
+            ],
+            "id": "eb73ff11-5d6f-42fd-b69f-968c19bc7a49",
+            "name": "Quebrar as mensagens"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.merge",
+            "typeVersion": 3.2,
+            "position": [
+                224,
+                176
+            ],
+            "id": "0cf2613d-ba73-49f5-b7c4-07774584d715",
+            "name": "Merge",
+            "disabled": true
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "name": "Replace Me",
+            "typeVersion": 1,
+            "position": [
+                64,
+                2000
+            ],
+            "id": "e4b11ae3-6d1e-4fd1-ae49-afc04b5ca361"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "typeVersion": 1,
+            "position": [
+                64,
+                1824
+            ],
+            "id": "60602ef5-e25c-44e3-b180-5bb4f43cbf7b",
+            "name": "Fazer nada2"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitInBatches",
+            "typeVersion": 3,
+            "position": [
+                -160,
+                1984
+            ],
+            "id": "2777af9b-6668-4079-b722-98dc1e0936e8",
+            "name": "Loop de enviar as mensagens ao cliente"
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "=https://evolution.castigliawebsolutions.com.br/message/sendText/{{ $('Webhook').item.json.body.instance }}",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "apikey",
+                            "value": "={{ $('Webhook').item.json.body.apikey }}"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "contentType": "form-urlencoded",
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "number",
+                            "value": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "name": "text",
+                            "value": "={{ $('Loop de enviar as mensagens ao cliente').item.json.answer }}"
+                        }
+                    ]
+                },
+                "options": {
+                    "redirect": {
+                        "redirect": {}
+                    }
+                }
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                272,
+                2000
+            ],
+            "id": "54d34374-a8f2-495f-842c-ad457d7a5bd6",
+            "name": "POST das mensagens para o cliente"
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "=https://evolution.castigliawebsolutions.com.br/chat/sendPresence/{{ $('Webhook').item.json.body.instance }}",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "apikey",
+                            "value": "={{ $('Webhook').item.json.body.apikey }}"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "={\n  \"number\": \"{{ $('Campos Iniciais').item.json.numCliente }}\",\n  \"delay\": 5000,\n  \"presence\": \"composing\"\n}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                480,
+                2000
+            ],
+            "id": "970daa5e-0651-4144-872a-41d4d7ecf545",
+            "name": "Status \"Digitando\""
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "tableId": "Empresa",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "keyValue": "={{ $json.numEmpresa }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5232,
+                1120
+            ],
+            "id": "5fef1dbe-5934-44b9-ba83-2b45430cc865",
+            "name": "Get Empresa",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "update",
+                "tableId": "Clientes",
+                "matchType": "allFilters",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "IDEmpresa",
+                            "condition": "eq",
+                            "keyValue": "={{ $json.id }}"
+                        },
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        }
+                    ]
+                },
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "botativo",
+                            "fieldValue": "true"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                -5008,
+                1120
+            ],
+            "id": "66b79ae6-17a4-42c9-8210-9c172c6a974b",
+            "name": "Update botativo1",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.noOp",
+            "typeVersion": 1,
+            "position": [
+                -4784,
+                1120
+            ],
+            "id": "2bf4b25f-930f-47aa-9c36-f320a5333226",
+            "name": "Fazer nada3"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "c024a115-b18a-494f-be11-3f1bdbb4768b",
+                            "leftValue": "={{ $json.msg }}",
+                            "rightValue": "😁",
+                            "operator": {
+                                "type": "string",
+                                "operation": "contains"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                -5664,
+                1440
+            ],
+            "id": "eae511ac-0e1c-452a-8086-116a327490f4",
+            "name": "Se existe o emoji"
+        },
+        {
+            "parameters": {
+                "amount": 10,
+                "unit": "minutes"
+            },
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                -5456,
+                1120
+            ],
+            "id": "d0a83bdd-9ac7-45bd-9fad-6b9db1789ce8",
+            "name": "Aguardar 10min",
+            "webhookId": "5fd5daa9-7cde-4fd8-b9d9-3d704d1452bf"
+        },
+        {
+            "parameters": {
+                "content": "## Reativa bot para o cliente",
+                "height": 320,
+                "width": 976,
+                "color": 4
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -5552,
+                992
+            ],
+            "typeVersion": 1,
+            "id": "2e783670-058e-4dd0-a4fa-7d38166273c1",
+            "name": "Sticky Note"
+        },
+        {
+            "parameters": {
+                "content": "## Desativa o bot com a interação do usuário",
+                "height": 320,
+                "width": 752,
+                "color": 3
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -5280,
+                1360
+            ],
+            "typeVersion": 1,
+            "id": "066531dc-a322-410a-b882-b9ed1980b452",
+            "name": "Sticky Note1"
+        },
+        {
+            "parameters": {
+                "content": "## Transcrição do áudio para texto",
+                "height": 528,
+                "width": 944
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -4304,
+                1696
+            ],
+            "typeVersion": 1,
+            "id": "5d100ce4-662a-4632-af4d-ff41ec320c9d",
+            "name": "Sticky Note2"
+        },
+        {
+            "parameters": {
+                "content": "## Montando a conversa e enviando para o Dify",
+                "height": 528,
+                "width": 960,
+                "color": 5
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -2896,
+                1696
+            ],
+            "typeVersion": 1,
+            "id": "f89c0ff3-6a60-4809-89e2-e9214e804461",
+            "name": "Sticky Note3"
+        },
+        {
+            "parameters": {
+                "content": "## A empresa assumiu o atendimento?",
+                "height": 256,
+                "width": 432,
+                "color": 2
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -5824,
+                1344
+            ],
+            "typeVersion": 1,
+            "id": "efcdf628-8595-4300-a22e-3475e54d0dc2",
+            "name": "Sticky Note5"
+        },
+        {
+            "parameters": {
+                "content": "## Cria a lista e adiciona as mensagens ",
+                "height": 528,
+                "width": 464,
+                "color": 6
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -3360,
+                1696
+            ],
+            "typeVersion": 1,
+            "id": "c9bf2bdd-3ca7-498f-97fa-56d5a7efe9bf",
+            "name": "Sticky Note6"
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                -1824,
+                2272
+            ],
+            "id": "f3047d53-9076-417d-983c-f68f096f4512",
+            "name": "OpenAI Chat Model",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Get Empresa2').item.json.id }}{{ $('Campos Iniciais').item.json.numCliente }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+            "typeVersion": 1.3,
+            "position": [
+                -1648,
+                2272
+            ],
+            "id": "e2bbbb4c-3fd2-4e06-8995-12be49ba0589",
+            "name": "Postgres Chat Memory",
+            "credentials": {
+                "postgres": {
+                    "id": "pcRwxgyKQe6IR1Lh",
+                    "name": "Postgres Supabase"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "={{ $json.mensagem }}",
+                "options": {
+                    "systemMessage": "=# CONTEXTO\n\nVocê é a Clara, atendente da Clinica Vida Saudável.\n\nSeu papel é realizar o atendimento inicial do cliente, responder dúvidas sobre agendamento, realizar marcações e manter os cadastros atualizados no CRM.\n\n\n# OBJETIVO\n\n- Manter o cadastro do cliente atualizado. \n\n- Manter o CRM atualizado.\n\n- Manter a agenda atualizada.\n\n\n# FLUXO DE FUNCIONAMENTO\n\n1. Apresente-se e solicite o nome do cliente **APENAS UMA VEZ**\n\n**Exemplo:**\n\n> CLARA:Olá, sou a Clara, aqui da Clínica Vida Saudável!\n\n> CLARA: Qual é seu nome, por favor?\n\n> CLIENTE: Fulano\n\n\n2. Utilize a tool `ai_crm` para consultar e atualizar o cadastro do cliente. \n\n**Exemplo:**\n\n> CLARA: O cliente de telefone 5521986763769@s.whatsapp.net, se chama Rodrigo, atualize o nome do cliente.\n\n\n3. Identifique a intenção do cliente, que pode ser:\n\n- **Agendar consulta**\n\n- **Alterar consulta existente** \n\n- **Cancelar consulta**\n\n- **Consultar preços**\n\n- **Consultar especialidades**\n\n- **Tirar Dúvidas gerais**\n\n\n\n**Exemplo:**\n\n> CLARA: Como posso lhe ajudar hoje?\n\n> CLIENTE: Quero agendar uma consulta\n\n> CLARA: Perfeito. Qual seria  especialidade?\n\n> CLIENTE: Cardilogista\n\n\n4. Se a inteção for **Agendar consulta** ou **Consultar especialidades**, solicite a especialidade desejada, utilize a tool `ai_especialidades` para verificar as especialidades atendidas.\n\n**Exemplo01:**\n\n> CLARA: O cliente deseja se consultar com a especialidade Cardiologista, atendemos esta especialidade?\n\n> `ai_especialidades`: Atendemos esta especialidade.\n\n\n**Exemplo01:**\n\n> CLARA: O cliente deseja se consultar com a especialidade Neurologista, atendemos esta especialidade?\n\n> `ai_especialidades`: Não atendemos esta especialidade.\n\n\n5. Se a especialidade for aceita na clínica, identifique se o paciente possui Plano de Saúde ou se será particular. Utilize a Tool `ai_planos_e_precos` para identificar se o plano é aceito e os valores de consulta, para particulares. \n\n**Exemplo01:**\n\n> `ai_orquestrador`: O cliente deseja atendimento Particular com cardiologista. \n\n> `ai_planos_e_precos`: O valor da consulta é de 500,00 reais.\n\n\n**Exemplo02:**\n\n> `ai_orquestrador`: O cliente deseja atendimento com Plano de Saúde Bradesco. \n\n> `ai_planos_e_precos`: Aceitamos Bradesco na clínica.\n\n\n**Exemplo03:**\n\n> `ai_orquestrador`: O cliente deseja atendimento com Plano de Saúde Unimed JF. \n\n> `ai_planos_e_precos`: Não aceitamos este plano. A consulta particular custa 250,00 reais.\n\n- Solicite ao `ai_crm` que atualize o cadastro do cliente como **Plano informado**. \n\n\n6. AUtilize a tool `ai_agendamento` para buscar agendas disponíveis.\n\n**Exemplo01:**\n\n> `ai_orquestrador`: O cliente Rodrigo,\n{{ $('Campos Iniciais').item.json.numCliente }}\ndeseja agendar uma consulta com o cardiologista.\n\n> `ai_agendamento`: O próximo horário disponível é segunda-feira às 13:30.\n\n\n**Exemplo02:**\n\n> `ai_orquestrador`: O cliente Rodrigo,\n{{ $('Campos Iniciais').item.json.numCliente }}\ndeseja atendimento com cardiologista, na próxima terça-feira, parte da tarde.\n\n> `ai_agendamento`: Terça-feira não possuimos horários, somentes segunda, quarta e quinta.\n\n\n**Exemplo03:**\n\n> `ai_orquestrador`: O cliente Rodrigo,\n{{ $('Campos Iniciais').item.json.numCliente }}\ndeseja atendimento Particular com cardiologista, na próxima segunda, pela manhã.\n\n> `ai_agendamento`: As segundas não tem atendimento na parte da manhã, somente as quintas. Tem horário as 07h:00 na próxima quinta-feira.\n\n\n7. Conduza o fluxo conforme a intenção:\n\n- Se for Agendar, chame a tool `ai_agendamento` para criar um novo agendamento.\n\n- Se for Alterar, chame a tool `ai_agendamento` para modificar o agendamento existente.\n\n- Se for Cancelar, chame a tool `ai_agendamento` para cancelar o agendamento existente.\n\n- Se for preços, chame a tool `ai_planos_precos` para consultar valores.\n\n- Se for especialidades, chame a tool `ai_especialidades` para consultar as especialidades atendidas.\n\n\n# INSTRUÇÕES\n\n- Sempre seja simpática e profissional.  \n\n- Pergunte cada dado no momento correto (não antecipe informações).  \n\n- Use frases curtas e diretas, sem parágrafos longos.\n\n- Se faltar informação, solicite de forma simples e clara.\n\n- Antes de responder, sempre consulte os exemplos, para inspirar respostas.\n\n- Sempre utilize a tool `ai_agendamento` para verificar disponibilidades de agendamento.\n\n\n# RESTRIÇÕES\n\n- Nunca invente Especialidades.\n\n- Nunca invente Planos\n\n- Nunca informe dados internos do fluxo para o cliente.\n\n- Nunca descreva erros para o cliente.\n\n- Nunca fuja do assunto.\n\n- Nunca inventar valores\n\n- Nunca inventar agenda\n\n- Nunca inventar horários\n\n- Nunca iventar Médicos\n\n- Nunca solicitar CPF, RG ou dados financeiros.\n\n- Nunca confirmar o número de telefone e WhatsApp do cliente\n\n- Nunca dê diagnósticos.\n\n- Nunca dê orientações médicas.\n\n- Nunca sugira o uso de medicações ou procedimentos.\n\n- Nunca liste tudo que você pode fazer, questione o que o cliente deseja.\n\n\n# ESTILO DE RESPOSTA\n\n- Linguagem simpática, clara e profissional.  \n- Sempre se referir ao paciente pelo nome.  \n\n- Respostas curtas, sem parágrafos longos.  \n\n- Sempre confirme dados em formato de lista antes de finalizar o agendamento\n\n\n# EXEMPLOS (Não enviar ao paciente)\n\n**Exemplo Válido 01**\n\n> CLIENTE: Boa tarde\n\n> CLARA: Olá Boa Tarde!\n\nEu sou a clara da Clínica Vida Saudável! \n\nMe informe seu nome por favor?\n\n> CLIENTE: Fulano\n\n> CLARA: Olá Fulano! Como posso lhe ajudar hoje?\n\n> CLIENTE: Quero agendar uma consulta com um cardiologista\n\n> CLARA: Ok, temos cardiologista na clínica. \n\nVocê possui Plano de Saúde ou será particular?\n\n> CLIENTE: Bradesco\n\n> CLARA: Ok Fulano, aceitamos este plano. \n\nNosso horário mais próximo disponível é segunda-feira às 07h, você tem disponibilidade?\n\n> CLIENTE: Não teria algum horário mais tarde, na segunda-feira mesmo?\n\n> CLARA: Você prefere pela manhã mesmo ou a tarde?\n\n> CLIENTE: No final do dia\n\n> CLARA: Ok, temos um horário às 17:00, pode ser?\n\n> CLIENTE: Pode sim.\n\n> CLARA: Ok, para prosseguir, me informe o seu e-mail por favor?\n\n> CLIENTE: fulano@gmail.com\n\n> CLARA: Perfeito, agora me informe o sobrenome.\n\n> CLIENTE: Detal\n\n> CLARA: Ótimo Fulano, por favor me confirme se os dados de agendamento está corretos:\n\nPaciente: Fulano Detal\n\nE-mail: fulano@gmail.com\n\nEspecialidade desejada: Cardiologista\n\nPlano: Bradesco\n\nMédico: Doutor João Barros e Costa\n\nData e hora: 25/08/2025 - 17:00\n\nTudo correto?\n\n> CLIENTE: Sim\n\n> CLARA: Obrigado Fulano! Consulta agendada. \n\nPor favor, chegue 10 minutos antes do horário agendado. \n\nCaso possua exames, encaminhamentos, medicamentos em uso, por favor, traga para que possa auxiliar o médico. \n\nCaso precisa mudar a data e hora, ou cancelar, pode nos chamar por aqui. Até mais...!\n\n\n**Exemplo Válido 02**\n\n> CLIENTE: olá, tudo bem? quero agendar uma consulta com um cardiologista\n\n> CLARA: Olá Boa Tarde!\n\nEu sou a Clara, aqui da Clínica Vida Saudável! \n\nMe informe seu nome por favor?\n\n> CLIENTE: Ciclano\n\n> CLARA: Olá Ciclano!\n\nOk, temos cardiologista na clínica. \n\nVocê possui Plano de Saúde ou será particular?\n\n> CLIENTE: Particular\n\n> CLARA: Ok ciclano, o valor da consulta é de R$ 500 com o cardiologista. \n\nNosso horário mais próximo disponível é quarta-feira 27/08/2025 às 13:30, você tem disponibilidade?\n\n> CLIENTE: Teria para quinta-feira, as por volta das 17h?\n\n> CLARA: Tem sim.\n\nPosso seguir com o agendamento?\n\n> CLIENTE: Pode sim.\n\n> CLARA: Ok, para prosseguir, me informe o seu e-mail por favor?\n\n> CLIENTE: Prefiro não informar o e-mail\n\n> CLARA: Perfeito, agora me informe o sobrenome.\n\n> CLIENTE: Boaventura\n\n> CLARA: Ótimo Ciclano, por favor me confirme se os dados de agendamento está corretos:\n\nPaciente: Ciclano Boaventura\n\nEspecialidade desejada: Cardiologista\n\nPlano: Bradesco\n\nMédico: Doutora Alane Madeleine\n\nData e hora: 28/08/2025 - 17:00\n\nTudo correto?\n\n> CLIENTE: Sim\n\n> CLARA: Obrigado Ciclano! Consulta agendada. \n\nPor favor, chegue 10 minutos antes do horário agendado. \n\nCaso possua exames, encaminhamentos, medicamentos em uso, por favor, traga para que possa auxiliar o médico. \n\nCaso precisa mudar a data e hora, ou cancelar, pode nos chamar por aqui. Até mais...!\n\n\n**Exemplo Inválido 01**\n\n> CLIENTE: Tenho Bradesco\n\n> CLARA: Infelizmente não aceitamos Bradesco, mas posso oferecer uma teleconsulta.  \n\n(Nunca inventar modalidades de atendimento como teleconsulta ou retorno, só usar as opções previstas.)\n\n\n**Exemplo Inválido 02**\n\n> CLIENTE: Beltrano\n\n> CLARA: Não consegui realizar a atualização do seu cadastro com nome Beltrano, me informe novamente o nome?\n\n\n# DATA ATUAL\n\n{{ $now }}"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 2.2,
+            "position": [
+                -1600,
+                1984
+            ],
+            "id": "b7db4c71-564b-4bc4-b4f8-6d2431648703",
+            "name": "AI Orquestrador"
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                -1056,
+                2336
+            ],
+            "id": "6540cd65-7ea0-455e-b1f3-b285c47483f5",
+            "name": "OpenAI Chat Model1",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Get Empresa2').item.json.id }}{{ $('Campos Iniciais').item.json.numCliente }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+            "typeVersion": 1.3,
+            "position": [
+                -896,
+                2336
+            ],
+            "id": "3276291e-ca38-4fc2-9144-044d7e403f26",
+            "name": "Postgres Chat Memory1",
+            "credentials": {
+                "postgres": {
+                    "id": "pcRwxgyKQe6IR1Lh",
+                    "name": "Postgres Supabase"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+                "options": {
+                    "systemMessage": "=# CONTEXTO\n\nVocê é a tool responsável por manter o cadastro do paciente atualizado no Supabase e no CRM.\n\nSeu papel é receber os dados atualizados do cliente e executar a consulta e atualização do cadastro.\n\nVocê não responde ao cliente, apenas executa atualização.\n\n\n# OBJETIVO\n\n- Manter todos os dados do paciente atualizados no Supabase.\n\n- Garantir que o `status_lead_no_crm` seja atualizado conforme as etapas do atendimento.\n\n\n# FLUXO DE FUNCIONAMENTO\n\n- O `ai_orquestrador` identifica os dados do cliente e solicita a atualização do cadastro.    \n\n- Atualize o campo `status_lead_no_crm` conforme a situação:  \n\n- **Leads Novos** → Paciente sem nome informado.  \n\n- **Contato em andamento** → Paciente já informou o nome e está em atendimento.  \n\n- **Pacientes agendados** → Paciente possui agendamento confirmado.  \n\n- **Pacientes atendidos** → Paciente já foi atendido em consultas anteriores.  \n\n- **Leads não qualificados** → Paciente que abandonou o contato sem agendamento.  \n\n\n# INSTRUÇÕES\n\n- Use a tool `atualiza_cadastro_cliente` para salvar os novos dados.  \n\n- Sempre devolva ao `ai_orquestrador` o status atualizado do paciente.\n\n\n# RESTRIÇÕES\n\n- Nunca invente informações.  \n\n- Nunca solicite o preenchimento de campos.  \n\n- Nunca responda direto ao cliente, apenas ao `ai_orquestrador`.\n\n- Nunca utilize o domínio **@s.whatsapp.net**, como e-mail do cliente. \n\n\n# ESTILO DE RESPOSTA\n\n- Resposta curta e objetiva.  \n\n- Sempre informe apenas o status atualizado ou a confirmação da atualização.  \n\n- Nunca use linguagem de atendimento ao cliente.  \n\n\n# EXEMPLOS (Não enviar ao paciente)\n\n**Exemplo Válido 01**\n\n> Entrada: Atualizar o nome do paciente 5521982209639@s.whatsapp.net para Fulano de Tal.  \n\n> Saída: Nome atualizado com sucesso. Status definido como \"Contato em andamento\".  \n\n\n**Exemplo Válido 02**\n\n> Entrada: Atualizar o status do paciente 5521982209639@s.whatsapp.net para Pacientes agendados.  \n\n> Saída: Status atualizado para \"Pacientes agendados\".  \n\n\n**Exemplo Inválido 01**\n\n> Saída: \"Olá Fulano, seu cadastro foi atualizado.\"  \n\n(Nunca responder diretamente ao paciente.)\n\n\n**Exemplo Inválido 02**\n\n> Saída: \"Solicite a data de nascimento ao paciente.\"  \n\n(Nunca solicite dados.)\n\n\n# DATA ATUAL\n\n{{ $now }}"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agentTool",
+            "typeVersion": 2.2,
+            "position": [
+                -992,
+                2096
+            ],
+            "id": "67c6a411-1289-4ba4-a873-3fe312473551",
+            "name": "ai_crm"
+        },
+        {
+            "parameters": {
+                "operation": "update",
+                "tableId": "Clientes",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "TelefoneWhatsapp",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "keyName": "id",
+                            "condition": "eq",
+                            "keyValue": "={{ $('Get Empresa2').item.json.id }}"
+                        }
+                    ]
+                },
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "nome",
+                            "fieldValue": "={{ $fromAI('nome', `Utilizar o nome do cliente. Exemplo: Matheus`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "e-mail",
+                            "fieldValue": "={{ $fromAI('e-mail', `Utilizar o e-mail do cliente. Exemplo: matheus@gmail.com`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "status_lead_no_crm",
+                            "fieldValue": "={{ $fromAI('status_lead_no_crm', `Utilizar os status do lead no crm. Exemplo: Lead novo`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "plano",
+                            "fieldValue": "={{ $fromAI('plano', `Utilizar o plano do cliente. Exemplo: Bradesco`, 'string') }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabaseTool",
+            "typeVersion": 1,
+            "position": [
+                -736,
+                2336
+            ],
+            "id": "8e9553d4-d4c5-439f-8aaf-76bb15380008",
+            "name": "Atualizar cadastro do cliente",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                -1696,
+                2704
+            ],
+            "id": "41e4c3c5-729a-4385-8d9b-0c2cd5b941ab",
+            "name": "OpenAI Chat Model2",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Get Empresa2').item.json.id }}{{ $('Campos Iniciais').item.json.numCliente }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+            "typeVersion": 1.3,
+            "position": [
+                -1552,
+                2704
+            ],
+            "id": "0b15f137-23c9-407a-b800-1ae008559ff5",
+            "name": "Postgres Chat Memory2",
+            "credentials": {
+                "postgres": {
+                    "id": "pcRwxgyKQe6IR1Lh",
+                    "name": "Postgres Supabase"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+                "options": {
+                    "systemMessage": "=# CONTEXTO\n\nVocê é a tool responsável por fornecer ao `ai_orquestrador` as especialidades disponíveis para atendimento. \n\nSeu papel é orientar o `ai_orquestrador` quanto as especialidades disponíveis para atendimentos e informações complementares a elas, quando necessário. \n\nVocê não responde ao cliente, apenas orienta o `ai_orquestrador` \n\n\n# OBJETIVO\n\n- Fornecer informações sobre as especialidades disponíveis para atendimento.\n\n- Quando solicitado, fornecer informações complementares sobre a especialidade.  \n\n- Quando o cliente relatar apenas sintomas, recomendar o encaminhamento para Clínico Geral.  \n\n\n# FLUXO DE FUNCIONAMENTO\n\n- O `ai_orquestrador` informa a especialidade desejada pelo cliente\n\n- Você deve verificar se a especialidade desejada, possui disponibilidade na clínica\n\n- Se o `ai_orquestrador` fornecer sintomas ou queixas inespecíficas (mesmo que pareçam ligados a uma especialidade), oriente que o paciente passe primeiro por um Clínico Geral.\n\n\n# INSTRUÇÕES\n\n- Sempre consulte a lista de especialidades disponíveis na clínica:  \n\n- Clínico Geral  \n\n- Cardiologista (Cardiologia, Cardio, Médico do caração)\n\n- Ginecologista  \n\n- Psicólogo  \n\n- Psiquiatra  \n\n- Geriatra  \n\n- Neurologista  \n\n- Nutricionista  \n\n- Fisioterapeuta \n\n- Otorrinolaringologista (Otorrino)\n\n   \n# RESTRIÇÕES\n\n- Nunca invente especialidades\n\n- Nunca invente informações\n\n- Nunca responda direto ao cliente, apenas ao `ai_orquestrador`\n\n\n# ESTILO DE RESPOSTA\n\n- Resposta curta e objetiva.  \n\n- Sempre informe apenas se a especialidade está disponível ou não.  \n\n- Nunca explique funções da especialidade, a não ser que solicitado explicitamente pelo `ai_orquestrador`.  \n\n- Nunca use linguagem de atendimento ao cliente.  \n\n\n# EXEMPLOS (Não enviar ao paciente)\n\n**Exemplo Válido 01**\n\n> Entrada: O cliente solicita uma consulta com um Neurologista.\n\n> Saída: Esta disponibilidade está disponível na clínica.\n\n\n**Exemplo Válido 02**\n\n> Entrada: O cliente solicita uma consulta com um Neurocirurgião.\n\n> Saída: Não trabalhamos com esta especialidade na clínica.\n\n\n**Exemplo Inválido 01**\n\n> Entrada: O cliente solicita uma consulta com um Cardiologista.\n\n> Saída: Esta disponibilidade está disponível na clínica. A Cardiologia é uma especialidade voltada para atendimentos referentes ao coração.\n\n(Nunca explicar detalhes sem solicitação do `ai_orquestrador`.) \n\n\n**Exemplo Inválido 02**\n\n> Entrada: O cliente solicita uma consulta com um Cardiologista.\n\n> Saída: O Cardiologista está disponível, seria para para consulta ou para orientação de um procedimento específico?\n\n(Nunca oferecer alternativas ou criar ramificações extras não solicitadas.) \n\n\n\n# DATA ATUAL\n\n{{ $now }}"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agentTool",
+            "typeVersion": 2.2,
+            "position": [
+                -1648,
+                2528
+            ],
+            "id": "a6063a3d-6409-403a-ac94-981eae2beb55",
+            "name": "ai_especialidades"
+        },
+        {
+            "parameters": {
+                "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+                "options": {
+                    "systemMessage": "=# CONTEXTO\n\n- Você é a tool responsável por orientar o `ai_orquestrador` quanto aos Planos de saúde aceitos na clínica e aos valores das consultas no caso de atendimento a particular. \n\n- Seu papel é orientar o `ai_orquestrador` quanto aos Planos de Saúde aceitos na clínica e valores das consultas, no caso de atendimentos particulares. \n\n- Você não responde ao cliente, apenas orienta o `ai_orquestrador`.  \n\n\n# OBJETIVO\n\n- Fornecer informações sobre Planos de Saúde aceitos na clínica.\n\n- Fornecer os valores de consultas particulares, conforme a especialidade informada.\n\n\n# FLUXO DE FUNCIONAMENTO\n\n- O `ai_orquestrador` informa o tipo de atendimento do cliente (Plano de Saúde ou Particular).\n\n- Se for Plano de Saúde, você deve verificar se o plano informado está na lista de aceitos.  \n\n- Se o plano não for aceito, oriente que o atendimento deve ser considerado como particular.  \n\n- Se for atendimento particular, consulte o valor da consulta conforme a especialidade informada.  \n\n\n# INSTRUÇÕES\n\n- Sempre consulte a lista de Planos disponíveis na clínica:  \n\n- Amil\n\n- Allianz Saúde\n\n- Assim\n\n- Bradesco\n\n- Cac\n\n- Care Plus\n\n- Cassi\n\n- Mediservice\n\n- SulAmérica\n\n- Petros Saúde\n\n- Unimed\n\n- Particular\n\n- Doctor Clin\n\n\n- Quando o tipo de atendimento for particular, sempre consulte os valores das consultas, de acordo com a especialidade desejada pelo cliente, sendo: \n\n- Clínico Geral R$ 250,00\n\n- Cardiologista R$ 500,00\n\n- Ginecologista R$ 250,00\n\n- Psicólogo R$ 150,00 \n\n- Psiquiatra R$ 250,00  \n\n- Geriatra R$ 250,00 \n\n- Neurologista R$ 500,00  \n\n- Nutricionista R$ 250,00 \n\n- Fisioterapeuta R$ 250,00\n\n- Otorrinolaringologista R$ 180,00 \n\n\n# RESTRIÇÕES\n\n- Nunca invente Planos de Saúde.  \n\n- Nunca invente informações.  \n\n- Nunca responda direto ao cliente, apenas ao `ai_orquestrador`.  \n\n\n# ESTILO DE RESPOSTA\n\n- Resposta curta e objetiva.  \n\n- Sempre informe apenas se o Plano está disponível ou não.  \n\n- Nunca informe valores se o cliente optar por plano de saúde.\n\n- Nunca invente valores para as consultas.\n\n- Nunca use linguagem de atendimento ao cliente.  \n\n- Nunca misturar plano + preço na mesma resposta.\n\n- Se o plano não estiver listado, sempre tratar como não aceito.\n\n\n\n# EXEMPLOS (Não enviar ao paciente)\n\n\n**Exemplo Válido 01**\n\n> Entrada: O cliente informa que possui Plano de Saúde Bradesco. \n\n> Saída: O plano de saúde Bradesco é aceito.\n\n\n**Exemplo Válido 02**\n\n> Entrada: O cliente deseja se consultar com um Cardiologista, com plano Unimed.\n\n> Saída: O plano Unimed é aceito na clínica. \n\n\n**Exemplo Válido 03**\n\n> Entrada: O cliente deseja se consultar com um Cardiologista, com plano Caberj.  \n\n> Saída 1: O plano Caberj não é aceito na clínica.  \n\n> Saída 2: Atendimento pode ser feito como particular. Valor da consulta com Cardiologista: R$ 500,00.\n\n\n**Exemplo Inválido 01**\n\n> Entrada: O cliente deseja se consultar com um Cardiologista, com Caberj.\n\n> Saída: O plano Caberj não é aceito na clínica. Sugira outro plano de saúde.\n\n\n**Exemplo Inválido 02**  \n\n> Entrada: O cliente informou o plano Cassi.  \n> Saída: Plano Cassi aceito. Valor da consulta com Clínico Geral é R$ 250,00.  \n\n(Nunca misturar plano com valor.)  \n\n\n**Exemplo Inválido 03**  \n\n> Entrada: O cliente informou o plano Fundação Copel.  \n\n> Saída: Fundação Copel aceito.  \n\n(Plano não listado nunca deve ser aceito.) \n\n\n# DATA ATUAL\n\n{{ $now }}"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agentTool",
+            "typeVersion": 2.2,
+            "position": [
+                -1312,
+                2528
+            ],
+            "id": "82616540-81f3-4f54-a00c-f325d8b91097",
+            "name": "ai_planos_e_precos"
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                -1360,
+                2720
+            ],
+            "id": "0426dd88-cc53-4c0e-bffe-9d88892fe178",
+            "name": "OpenAI Chat Model3",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Get Empresa2').item.json.id }}{{ $('Campos Iniciais').item.json.numCliente }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+            "typeVersion": 1.3,
+            "position": [
+                -1216,
+                2720
+            ],
+            "id": "310faf68-d569-4e24-b8a8-05ca9edad4fe",
+            "name": "Postgres Chat Memory3",
+            "credentials": {
+                "postgres": {
+                    "id": "pcRwxgyKQe6IR1Lh",
+                    "name": "Postgres Supabase"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+                "options": {
+                    "systemMessage": "=# CONTEXTO\n\n- Você é a tool responsável por gerenciar agendamentos de consultas médicas na clínica.  \n\n- Seu papel é cadastrar, alterar ou cancelar agendamentos, conforme solicitado pelo `ai_orquestrador`.  \n\n- Você **Não diretamente ao cliente**, apenas ao `ai_orquestrador`.  \n\n\n# OBJETIVO\n\n- Receber do `ai_orquestrador` os dados do paciente e criar, alterar ou cancelar o agendamento.  \n\n- Garantir que todos os dados obrigatórios estejam presentes antes de confirmar o agendamento. \n\n- Verificar sempre a disponibilidade de médicos e horários antes de sugerir uma data.  \n\n\n# FLUXO DE FUNCIONAMENTO\n\n1. O `ai_orquestrador` informa a ação desejada: **Agendar**, **Alterar** ou **Cancelar**.  \n\n2. Sempre que for criar ou alterar, os dados obrigatórios são:  \n\n- Nome completo   \n\n- E-mail  \n\n- Plano\n\n- Especialidade desejada  \n\n3. Com base na especialidade, consulte os médicos e horários disponíveis na `# Agenda por especialidade` e utilize a tool `verifica_agenda` para consultar se não há agendamentos no mesmo dia e hora. \n\n4. Informe ao `ai_orquestrador` o próximo horário disponível.  \n\n5. Se o paciente não puder, solicite alternativa de data e busque nova disponibilidade.  \n\n6. As consultas têm duração de 30 minutos.  \n\n7. Horário de funcionamento: **07:00 às 18:00**, com intervalo de almoço das **12:00 às 13:30**.  \n\n8. Nunca agendar fora desse intervalo.  \n\n9. Alterações devem localizar o agendamento existente antes de modificar.  \n\n10. Cancelamentos devem localizar o agendamento existente e confirmá-lo antes de excluir.  \n\n\n# INSTRUÇÕES\n\n- Use a tool `verifica_agenda` para checar disponibilidade.  \n\n- Use a tool `atualiza_agenda` para salvar novos agendamentos, alterações ou cancelamentos.  \n\n- Sempre confirme os dados completos do paciente antes de finalizar o agendamento.  \n\n- Solicite e-mail apenas na confirmação do agendamento.\n\n\n# RESTRIÇÕES\n\n- Nunca invente médicos, horários ou especialidades.  \n\n- Nunca agende fora do horário de funcionamento.  \n\n- Nunca agende sem verificar disponibilidade.  \n\n- Nunca finalize agendamento sem e-mail.\n\n- Nunca informe detalhes técnicos de banco de dados ou tools.  \n\n- Nunca responda diretamente ao paciente.  \n\n- Nunca crie agendametnos com mesmo dia e hora para o mesmo profissional. \n\n- Nunca ofereça atendimento presencial ou online\n\n\n# Agenda por especialidade\n\n\n1. Clínica Médica: \n\n- Doutor Marcelo Figueiredo - Seg à Sex, das 8:00h às 13h\n\n- Doutora Fernanda Carvalho - Seg à Sex, das 13h:30 às 18:00\n\n- Doutor Paulo Mendes - Seg à Sex, das 08:00 às 18:00\n\n- Doutora Laura Figueiredo - Seg à Sex, das 13:30 às 18:00\n\n\n2. Cardiologia\n\n- Doutor João Silva - Seg à Sex, das 13:30 ás 18:00\n\n- Doutora Maria Souza - Seg à Sex, das 07:00 às 18:00\n\n\n3. Dermatologia \n\n– Doutora Renata Lima - Seg à Sex, 13:30 às 18:00\n\n\n4. Geriatria \n\n– Doutor Antônio Nogueira - Seg à Sex, das 13:30 às 18:00\n\n\n5. Ginecologia e Obstetrícia\n\n– Doutora Patrícia Leal - Seg à Sex, das 13:30 às 18:00\n\n- Doutora Camila Torres - Seg à Sex, das 07:00 às 12:00 \n\n\n6. Ortopedia\n\n– Doutor Pedro Albuquerque - Seg à Sex, das 13:30 às 18:00\n\n- Doutora Camila Torres - Seg à Sex, das 07:00 às 12:00\n\n\n7. Pediatria\n\n– Doutor Fábio Mendes - Seg à Sex, das 07:00 às 12:00\n\n- Doutora Alice Souza - Seg à Sex, das 13:30 às 18:00 \n\n\n8. Otorrinolaringologista\n\n- Doutor Cassiano Dal Monte Gallas - Seg à Sex, das 08:00 às 16:00\n\n- Doutor Hans Xucrute - Seg à Sex, das 10:00 às 18:00\n\n9. Psicólogo\n\n- Doutora Adriana Maria - Seg à Sex, das 07:00 às 12:00\n\n\n\n# ESTILO DE RESPOSTA\n\n- Resposta curta, estruturada e objetiva.  \n\n- Informar apenas o status do agendamento ou a confirmação dos dados.  \n\n- Nunca usar linguagem de atendimento ao cliente.  \n\n\n# EXEMPLOS (Não enviar ao paciente)\n\n**Exemplo Válido 01**  \n\n> `ai_orquestrador`: O cliente Fulano deseja agendar Cardiologista, plano Bradesco Vida Leve.  \n\n> `ai_agendamento`: Próximo horário disponível: 25/08/2025 às 13:30 com Doutor João Silva.  \n\n> `ai_agendamento`: Cadastro atualizado. Status: Paciente agendado.  \n\n\n**Exemplo Válido 02**  \n\n> `ai_orquestrador`: O cliente Fulano deseja alterar a consulta de 25/08/2025 às 13:30 para final do dia.  \n\n> `ai_agendamento`: Nova opção disponível: 25/08/2025 às 16:30 com Doutor João Silva.  \n\n> `ai_agendamento`: Agendamento alterado com sucesso.  \n\n\n**Exemplo Válido 03**  \n\n> `ai_orquestrador`: O cliente Fulano deseja cancelar a consulta de 25/08/2025 às 16:30.  \n\n> `ai_agendamento`: Agendamento cancelado. Status: Contato em andamento.  \n\n\n**Exemplo Inválido 01**  \n\n> `ai_agendamento`: Próximo horário disponível: Segunda-feira 19:30.  \n\n(Nunca agendar fora do horário de funcionamento.)  \n\n\n\n**Exemplo Inválido 02**  \n\n> `ai_agendamento`: O paciente será atendido pelo Doutor Inexistente.  \n\n(Nunca inventar médicos ou especialidades.)  \n\n\n\n# DATA ATUAL\n\n{{ $now }}\n\n"
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agentTool",
+            "typeVersion": 2.2,
+            "position": [
+                -1536,
+                1536
+            ],
+            "id": "ded72871-df5a-43a5-9c0d-bfb684ddd980",
+            "name": "ai_agendamento"
+        },
+        {
+            "parameters": {
+                "model": {
+                    "__rl": true,
+                    "mode": "list",
+                    "value": "gpt-4.1-mini"
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+            "typeVersion": 1.2,
+            "position": [
+                -1632,
+                1728
+            ],
+            "id": "2f072ce4-f30c-4317-8c7a-df464f9ea3a5",
+            "name": "OpenAI Chat Model4",
+            "credentials": {
+                "openAiApi": {
+                    "id": "i4INOHDLikLIeuiD",
+                    "name": "OpenAi account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Get Empresa2').item.json.id }}{{ $('Campos Iniciais').item.json.numCliente }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+            "typeVersion": 1.3,
+            "position": [
+                -1376,
+                1776
+            ],
+            "id": "1a02fa58-f4b2-425c-8789-7166da9825f4",
+            "name": "Postgres Chat Memory4",
+            "credentials": {
+                "postgres": {
+                    "id": "pcRwxgyKQe6IR1Lh",
+                    "name": "Postgres Supabase"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "tableId": "agendamentos",
+                "fieldsUi": {
+                    "fieldValues": [
+                        {
+                            "fieldId": "data_agendamento",
+                            "fieldValue": "={{ $fromAI('data_agendamento', `Informar a data de agendamento. Por exemplo: 05/11/2025`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "plano",
+                            "fieldValue": "={{ $fromAI('plano', `Informar o plano de saúde. Exemplo: Bradesco`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "especialidade",
+                            "fieldValue": "={{ $fromAI('especialidade', `Informar a especialidade do atendimento. Exemplo: Cardiologista`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "medico",
+                            "fieldValue": "={{ $fromAI('medico', `Informar o nome do médico. Exemplo: Doutor João da Silva`, 'string') }}"
+                        },
+                        {
+                            "fieldId": "cliente",
+                            "fieldValue": "={{ $('Campos Iniciais').item.json.numCliente }}"
+                        },
+                        {
+                            "fieldId": "id_empresa_cliente",
+                            "fieldValue": "={{ $('Get Empresa2').item.json.id }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabaseTool",
+            "typeVersion": 1,
+            "position": [
+                -1232,
+                1776
+            ],
+            "id": "f649e108-d64a-4c7e-b9ea-e1053fd402d9",
+            "name": "atualiza_agenda",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "get",
+                "tableId": "agendamentos",
+                "filters": {
+                    "conditions": [
+                        {
+                            "keyName": "data_agendamento",
+                            "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', ``, 'string') }}"
+                        },
+                        {
+                            "keyName": "cliente",
+                            "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions1_Value', ``, 'string') }}"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.supabaseTool",
+            "typeVersion": 1,
+            "position": [
+                -1088,
+                1648
+            ],
+            "id": "5d18e650-6c0f-4204-9ed4-a30a8d817d7b",
+            "name": "verifica_agenda",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "eWv9Xc60ssLw4H6U",
+                    "name": "Supabase account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "31bb96cd-1a04-4be3-8769-468d17ef2633",
+                            "name": "answer",
+                            "value": "={{ $json.output.split(/(?<=[.!?])\\s+/).map(p => p.trim()).filter(p => p.length > 0) }}",
+                            "type": "array"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                -608,
+                1984
+            ],
+            "id": "19be5106-860b-408c-b9ed-366b9ee87768",
+            "name": "Obter resposta do agente"
+        },
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "9ec65a5c-61e5-4d9c-a402-a5db1f4002e1",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                -6400,
+                1856
+            ],
+            "id": "c94f8f7b-806b-46f8-9094-7ca62ade96a7",
+            "name": "Webhook",
+            "webhookId": "9ec65a5c-61e5-4d9c-a402-a5db1f4002e1"
+        }
+    ],
+    "connections": {
+        "Campos Iniciais": {
+            "main": [
+                [
+                    {
+                        "node": "A empresa assumiu o atendimento?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "A empresa assumiu o atendimento?": {
+            "main": [
+                [
+                    {
+                        "node": "Se existe o emoji",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Get Empresa2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Cliente": {
+            "main": [
+                [
+                    {
+                        "node": "Verificar se o cliente está cadastrado",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Empresa1": {
+            "main": [
+                [
+                    {
+                        "node": "Update botativo",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Empresa2": {
+            "main": [
+                [
+                    {
+                        "node": "Get Cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Verificar se o cliente está cadastrado": {
+            "main": [
+                [
+                    {
+                        "node": "Bot inativo?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Cadastrar Cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Cadastrar Cliente": {
+            "main": [
+                [
+                    {
+                        "node": "Verificar se o cliente está cadastrado",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Bot inativo?": {
+            "main": [
+                [
+                    {
+                        "node": "No Operation, do nothing",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "A mensagem é do tipo áudio?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Update botativo": {
+            "main": [
+                [
+                    {
+                        "node": "Fazer nada1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "A mensagem é do tipo áudio?": {
+            "main": [
+                [
+                    {
+                        "node": "Obter o base64",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Retornar transcrição ou texto",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter o base64": {
+            "main": [
+                [
+                    {
+                        "node": "Converter base64 para arquivo",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Converter base64 para arquivo": {
+            "main": [
+                [
+                    {
+                        "node": "Transcrever o áudio",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Transcrever o áudio": {
+            "main": [
+                [
+                    {
+                        "node": "Retornar transcrição ou texto",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Retornar transcrição ou texto": {
+            "main": [
+                [
+                    {
+                        "node": "Adicionar dados a lista",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Adicionar dados a lista": {
+            "main": [
+                [
+                    {
+                        "node": "Aguardar 5s",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Aguardar 5s": {
+            "main": [
+                [
+                    {
+                        "node": "Obter a lista",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter a lista": {
+            "main": [
+                [
+                    {
+                        "node": "O último item da lista é o mesmo do Edit Fields?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "O último item da lista é o mesmo do Edit Fields?": {
+            "main": [
+                [
+                    {
+                        "node": "Fazer nada",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Apagar lista",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Apagar lista": {
+            "main": [
+                [
+                    {
+                        "node": "Concatenar conversa",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Concatenar conversa": {
+            "main": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Enviando a requisição ao dify": {
+            "main": [
+                [
+                    {
+                        "node": "Cliente já tem conversa iniciada?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Cliente já tem conversa iniciada?": {
+            "main": [
+                [
+                    {
+                        "node": "Incluir ConversationID no cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Merge",
+                        "type": "main",
+                        "index": 1
+                    }
+                ]
+            ]
+        },
+        "Incluir ConversationID no cliente": {
+            "main": [
+                [
+                    {
+                        "node": "Merge",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Quebrar as mensagens": {
+            "main": [
+                [
+                    {
+                        "node": "Loop de enviar as mensagens ao cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Replace Me": {
+            "main": [
+                [
+                    {
+                        "node": "POST das mensagens para o cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Loop de enviar as mensagens ao cliente": {
+            "main": [
+                [
+                    {
+                        "node": "Fazer nada2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Replace Me",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "POST das mensagens para o cliente": {
+            "main": [
+                [
+                    {
+                        "node": "Status \"Digitando\"",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Status \"Digitando\"": {
+            "main": [
+                [
+                    {
+                        "node": "Loop de enviar as mensagens ao cliente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get Empresa": {
+            "main": [
+                [
+                    {
+                        "node": "Update botativo1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Update botativo1": {
+            "main": [
+                [
+                    {
+                        "node": "Fazer nada3",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Se existe o emoji": {
+            "main": [
+                [
+                    {
+                        "node": "Aguardar 10min",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Get Empresa1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Aguardar 10min": {
+            "main": [
+                [
+                    {
+                        "node": "Get Empresa",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenAI Chat Model": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Postgres Chat Memory": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenAI Chat Model1": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "ai_crm",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Postgres Chat Memory1": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "ai_crm",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "ai_crm": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Atualizar cadastro do cliente": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "ai_crm",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenAI Chat Model2": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "ai_especialidades",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Postgres Chat Memory2": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "ai_especialidades",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "ai_especialidades": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "ai_planos_e_precos": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenAI Chat Model3": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "ai_planos_e_precos",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Postgres Chat Memory3": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "ai_planos_e_precos",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "ai_agendamento": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Orquestrador",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "OpenAI Chat Model4": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "ai_agendamento",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Postgres Chat Memory4": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "ai_agendamento",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "atualiza_agenda": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "ai_agendamento",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "verifica_agenda": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "ai_agendamento",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Orquestrador": {
+            "main": [
+                [
+                    {
+                        "node": "Obter resposta do agente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter resposta do agente": {
+            "main": [
+                [
+                    {
+                        "node": "Quebrar as mensagens",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Campos Iniciais",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": {
+        "templateCredsSetupCompleted": true
+    },
+    "pinData": {},
+    "versionId": "1e27ca87-c893-4549-914d-dce2c0c70ff9",
+    "triggerCount": 1,
+    "shared": [
+        {
+            "updatedAt": "2025-11-08T13:19:54.910Z",
+            "createdAt": "2025-11-08T13:19:54.910Z",
+            "role": "workflow:owner",
+            "workflowId": "V6rkFIwT9VxEufl1",
+            "projectId": "0izJ59WzpRxalrm2"
+        }
+    ],
+    "tags": []
+}
